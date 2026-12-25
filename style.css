@@ -46,7 +46,6 @@ section {
 }
 
 .notebook {
-    opacity: 0.2;
     width: 170px;
     height: 205px;
     margin: 0 auto;
@@ -150,7 +149,6 @@ figcaption {
 }
 
 .drawer {
-    opacity: 0.2;
     position: absolute;
     z-index: 1;
     padding: 10px;
