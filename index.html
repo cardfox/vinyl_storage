@@ -5,9 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Vinyl</title>
+    <style>
+        body {
+            zoom: 0.6;
+        }
+    </style>
 </head>
 
 <body>
+
+
 
 
 
@@ -49,8 +56,6 @@
 
         <div class="drawer" id="left-drawer">
             <figure>
-                <img src="cation_onion.png" alt="Cation,onion">
-                <figcaption>Handy dandy diagram fur science!</figcaption>
             </figure>            
         </div>
 
@@ -75,6 +80,7 @@
             const audio = document.getElementById("audio");
             const canvas = document.getElementById("canvas");
             const ctx = canvas.getContext("2d");
+            let chunk = [];
 
             file.onchange = () => {
                 if (!file.files.length) return;
@@ -96,7 +102,7 @@
                     source.connect(analyzer);
                     analyzer.connect(audioCtx.destination);
 
-                    analyzer.fftSize = 16;
+                    analyzer.fftSize = 4096;
 
                     data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -112,9 +118,112 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 const barWidth = canvas.width / data.length;
+                const bottom_drawer = document.getElementById('bottom-drawer')
+                const left_drawer = document.getElementById('left-drawer')
+                const top_drawer = document.getElementById('top-drawer')
+                const right_drawer = document.getElementById('right-drawer')
+
+
+
 
                 for (let i = 0; i < data.length; i++) {
                     const height = data[i];
+
+                    chunk.push(data[i]);
+
+                    if (i + 1 === 64) {
+                        function calAvg(arr) {
+                            let sum = 0;
+                            for (let a = 0; a < arr.length; a++) {
+                                sum += arr[a];
+                            }
+                            return sum / arr.length;
+                        }
+
+                        const arr = chunk;
+                        const average = calAvg(arr);
+                        console.log("Average:", average);    
+
+                        function step() {
+                        bottom_drawer.style.transform = `translateY(${average * 8}px)`; 
+                        }
+
+                        step();
+
+                        chunk = [];                    
+                    }
+
+
+
+                        if (i + 1 === 128) {
+                        function calAvg(arr) {
+                            let sum = 0;
+                            for (let b = 0; b < arr.length; b++) {
+                                sum += arr[b];
+                            }
+                            return sum / arr.length;
+                        }
+
+                        const arr = chunk;
+                        const average = calAvg(arr);
+                        console.log("Average:", average);    
+
+                        function step() {
+                        left_drawer.style.transform = `translateX(${average * -2}px)`; 
+                        }
+
+                        step();
+
+                        chunk = [];                    
+                    }
+
+
+
+                        if (i + 1 === 256) {
+                        function calAvg(arr) {
+                            let sum = 0;
+                            for (let c = 0; c < arr.length; c++) {
+                                sum += arr[c];
+                            }
+                            return sum / arr.length;
+                        }
+
+                        const arr = chunk;
+                        const average = calAvg(arr);
+                        console.log("Average:", average);    
+
+                        function step() {
+                        top_drawer.style.transform = `translateY(${average * -2}px)`; 
+                        }
+
+                        step();
+
+                        chunk = [];                    
+                    }                   
+                
+
+                        if (i + 1 === 512) {
+                        function calAvg(arr) {
+                            let sum = 0;
+                            for (let d = 0; d < arr.length; d++) {
+                                sum += arr[d];
+                            }
+                            return sum / arr.length;
+                        }
+
+                        const arr = chunk;
+                        const average = calAvg(arr);
+                        console.log("Average:", average);    
+
+                        function step() {
+                        right_drawer.style.transform = `translatex(${average * 4}px)`; 
+                        }
+
+                        step();
+
+                        chunk = [];                    
+                    }
+
 
                     ctx.fillRect(
                         i * barWidth,
@@ -123,6 +232,10 @@
                         height
                     );
                 }
+
+
+
+
 
                 requestAnimationFrame(draw);
             }
@@ -133,9 +246,6 @@
     </main>
 
 </body>
-    <footer>
-        <p>This is a footer. There are no real feet here, it's engagement bait.</p>
-    </footer>
 </html>
 
 
