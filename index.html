@@ -7,7 +7,7 @@
     <title>Vinyl</title>
     <style>
         body {
-            zoom: 0.6;
+            zoom: 1;
         }
     </style>
 </head>
@@ -32,7 +32,8 @@
         </section>
         <div class="drawer" id="top-drawer">
             <article>
-
+                <img src="vinylshine.png" alt="shine">
+                <img src="vinylred.png" alt="red vinyl">
             </article>
         </div>
 
@@ -60,7 +61,8 @@
         <div class="vinyl">
         <input type="file" id="file" accept="audio/*">
         <audio id="audio" controls></audio>
-        <canvas id="canvas" width="800" height="300"></canvas>
+        <canvas id="canvas" width="600px" height="300px"></canvas>
+
 
         <script>
             const file = document.getElementById("file");
@@ -211,13 +213,21 @@
                         chunk = [];                    
                     }
 
-
+                    
                     ctx.fillRect(
                         i * barWidth,
                         canvas.height - height,
                         barWidth - 1,
                         height
                     );
+
+                    ctx.fillRect(
+                        0,
+                        top_drawer.getBoundingClientRect() - 10,
+                        barWidth - 1,
+                        height,
+                    );
+
                 }
 
 
